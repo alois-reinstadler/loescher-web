@@ -123,13 +123,10 @@
 		@apply min-h-svh bg-background text-foreground antialiased;
   }
 
-	.maplibregl-popup-content {
-    @apply bg-transparent! shadow-none! p-0! rounded-none!
+  h1, h2, h3, h4 {
+    font-family: "Noto Serif Display", serif;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
   }
-
-	.maplibregl-popup-tip {
-    @apply hidden!
-  }
-	@apply bg-transparent! shadow-none! p-0! rounded-none! {}
-	@apply hidden! {}
 }
