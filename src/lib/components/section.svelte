@@ -10,6 +10,6 @@
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
 </script>
 
-<div bind:this={ref} class={cn('w-full py-12 md:py-16', className)} {...restProps}>
+<div bind:this={ref} class={cn('w-full', className)} {...restProps}>
 	{@render children?.()}
 </div>

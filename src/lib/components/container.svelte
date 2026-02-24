@@ -12,7 +12,7 @@
 
 <div
 	bind:this={ref}
-	class={cn('container mx-auto flex w-full px-4 py-2 md:px-6 md:py-2.5', className)}
+	class={cn('mx-auto flex w-full max-w-[1200px] px-6 md:px-12', className)}
 	{...restProps}
 >
 	{@render children?.()}
