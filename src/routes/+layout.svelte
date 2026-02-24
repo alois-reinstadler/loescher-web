@@ -18,7 +18,7 @@
 	let { children } = $props();
 </script>
 
-<ModeWatcher defaultMode="dark" track={false} defaultTheme="orange" />
+<ModeWatcher defaultMode="dark" track={false} />
 
 <svelte:head>
 	<link rel="shortcut icon" href={favicon}>
