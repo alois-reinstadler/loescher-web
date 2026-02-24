@@ -17,7 +17,7 @@
 	];
 </script>
 
-<Section id="customers" class="border-b border-border">
+<Section id="customers" class="bg-primary text-primary-foreground">
 	<div class="mx-auto max-w-[1200px] px-6 py-24 md:px-12 md:py-32">
 		<h2 class="text-center text-[clamp(2rem,4vw,3.5rem)]">
 			{t('customers_title')}
@@ -26,7 +26,7 @@
 		<div class="mt-20 flex flex-wrap items-center justify-center gap-x-16 gap-y-12">
 			{#each logos as logo (logo.label)}
 				{@const BrandLogo = logo.src}
-				<div class="h-12 w-fit grayscale opacity-60 transition-all hover:grayscale-0 hover:opacity-100">
+				<div class="h-12 w-fit brightness-0 invert opacity-70 transition-opacity hover:opacity-100">
 					<span class="sr-only">{logo.label}</span>
 					<BrandLogo class="h-full w-auto" />
 				</div>

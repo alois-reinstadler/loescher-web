@@ -13,25 +13,32 @@
 	];
 </script>
 
-<Section id="about" class="border-b border-border">
+<Section id="about" class="bg-secondary">
 	<div class="mx-auto max-w-[1200px] px-6 py-24 md:px-12 md:py-32">
-		{#each history as entry, i (entry.year)}
-			{#if i > 0}
-				<hr class="my-16 border-border" />
-			{/if}
-			<div class="grid gap-6 md:grid-cols-[200px_1fr] md:gap-12">
-				<div>
-					<span class="text-[clamp(2rem,4vw,3.5rem)] leading-none text-muted-foreground">
-						{entry.year}
-					</span>
+		<div class="relative pl-8 md:pl-0">
+			<!-- Vertical accent line (mobile) -->
+			<div class="absolute top-0 left-0 h-full w-0.5 bg-primary/30 md:hidden"></div>
+
+			{#each history as entry, i (entry.year)}
+				{#if i > 0}
+					<div class="my-12 md:my-16"></div>
+				{/if}
+				<div class="grid gap-4 md:grid-cols-[200px_1fr] md:gap-12">
+					<div class="relative">
+						<!-- Dot on timeline (mobile) -->
+						<div class="absolute -left-[2.15rem] top-2 size-3 rounded-full bg-primary md:hidden"></div>
+						<span class="text-[clamp(2rem,4vw,3.5rem)] font-medium leading-none text-primary">
+							{entry.year}
+						</span>
+					</div>
+					<div>
+						<h2 class="text-2xl md:text-3xl">{entry.title}</h2>
+						<p class="mt-3 max-w-prose text-muted-foreground leading-relaxed">
+							{entry.description}
+						</p>
+					</div>
 				</div>
-				<div>
-					<h2 class="text-2xl md:text-3xl">{entry.title}</h2>
-					<p class="mt-4 max-w-prose text-muted-foreground leading-relaxed">
-						{entry.description}
-					</p>
-				</div>
-			</div>
-		{/each}
+			{/each}
+		</div>
 	</div>
 </Section>
