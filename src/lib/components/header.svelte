@@ -22,7 +22,6 @@
 
 	import type { NavigationItem } from '$lib/config/site';
 	import type { Locale } from '$lib/config/translations';
-	import HeaderFontSelect from './header-font-select.svelte';
 
 	// state
 	let localeMenuOpen = $state(false);
@@ -180,8 +179,6 @@
 		<!-- Site Settings -->
 		<div class="hidden items-center justify-end gap-2 md:flex">
 			<HeaderDarkModeToggle/>
-
-			<HeaderFontSelect />
 
 			<DropdownMenu.Root bind:open={localeMenuOpen}>
 				<DropdownMenu.Trigger class={buttonVariants({ variant: 'outline', size: 'icon', class: 'cursor-pointer' })}>
