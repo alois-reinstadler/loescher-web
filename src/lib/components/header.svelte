@@ -8,17 +8,17 @@
 	import type { NavigationItem } from '$lib/config/site';
 	import type { Locale } from '$lib/config/translations';
 
-	const { t, locale, setLocale } = useTranslations();
+	const i18n = useTranslations();
 
 	let navigationLinks = $derived([
-		{ label: t('label_home'), href: '#home' },
-		{ label: t('label_about'), href: '#about' },
-		{ label: t('label_contact'), href: '#contact' }
+		{ label: i18n.t('label_home'), href: '#home' },
+		{ label: i18n.t('label_about'), href: '#about' },
+		{ label: i18n.t('label_contact'), href: '#contact' }
 	]) satisfies NavigationItem[];
 
 	function toggleLocale() {
-		const next: Locale = locale === 'de' ? 'en' : 'de';
-		setLocale(next);
+		const next: Locale = i18n.locale === 'de' ? 'en' : 'de';
+		i18n.setLocale(next);
 		replaceState('', { locale: next });
 	}
 
@@ -49,7 +49,7 @@
 				onclick={toggleLocale}
 				class="text-xs tracking-[0.15em] uppercase text-muted-foreground transition-colors hover:text-primary cursor-pointer"
 			>
-				{locale === 'de' ? 'EN' : 'DE'}
+				{i18n.locale === 'de' ? 'EN' : 'DE'}
 			</button>
 
 			<!-- Mobile hamburger -->

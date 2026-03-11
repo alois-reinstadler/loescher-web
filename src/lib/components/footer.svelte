@@ -6,75 +6,106 @@
 	const { t } = useTranslations();
 </script>
 
-<footer class="bg-foreground text-background">
+<footer class="border-t border-border bg-secondary">
 	<div class="mx-auto max-w-[1200px] px-6 py-16 md:px-12">
-		<!-- Top: Logo + Nav -->
-		<div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+		<!-- Footer content -->
+		<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+			<!-- Col 1: Logo + Description -->
 			<div>
 				<a href="/" class="block h-10">
-					<img src={logo} alt="Löscher Gardinen" class="h-full w-auto dark:invert" />
+					<img src={logo} alt="Löscher Gardinen" class="h-full w-auto invert dark:invert-0" />
 				</a>
-				<p class="mt-4 max-w-xs text-sm opacity-70">
-					{site.description}
+				<p class="mt-4 text-sm text-muted-foreground">
+					{t('footer_description')}
 				</p>
 			</div>
 
-			<div class="flex flex-col gap-2 text-sm">
-				<a href="#home" class="opacity-70 transition-opacity hover:opacity-100">{t('label_home')}</a>
-				<a href="#about" class="opacity-70 transition-opacity hover:opacity-100">{t('label_about')}</a>
-				<a href="#contact" class="opacity-70 transition-opacity hover:opacity-100">{t('label_contact')}</a>
+			<!-- Col 2: Company + Address + Contact -->
+			<div class="flex flex-col gap-6 text-sm">
+				<div>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_company_name_label')}
+					</p>
+					<p class="mt-1 text-foreground">{legal.name}</p>
+				</div>
+				<div>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_contact_label')}
+					</p>
+					<div class="mt-1 text-foreground">
+						<p>{legal.phone}</p>
+						<p>{legal.email}</p>
+					</div>
+				</div>
+				<div>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_vat_label')}
+					</p>
+					<p class="mt-1 text-foreground">{legal.uid}</p>
+				</div>
 			</div>
 
-			<div class="text-sm opacity-70">
-				<p>{legal.name}</p>
-				<p>{legal.addressStreet}</p>
-				<p>{legal.addressLoc}, {legal.country}</p>
-				<p class="mt-2">{legal.phone}</p>
-				<p>{legal.email}</p>
+			<!-- Col 3: VAT + Register + Court -->
+			<div class="flex flex-col gap-6 text-sm">
+				<div>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_address_label')}
+					</p>
+					<div class="mt-1 text-foreground">
+						<p>{legal.addressStreet}</p>
+						<p>{legal.addressLoc}</p>
+						<p>{legal.country}</p>
+					</div>
+				</div>
+				<div>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_company_reg_label')}
+					</p>
+					<p class="mt-1 text-foreground">{legal.firmenbuch}</p>
+				</div>
+				<div>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_court_label')}
+					</p>
+					<p class="mt-1 text-foreground">{legal.fbGericht}</p>
+				</div>
 			</div>
-		</div>
 
-		<!-- Legal grid -->
-		<div class="mt-12 border-t border-background/20 pt-8">
-			<h4 class="mb-6 text-sm font-medium opacity-90">{t('legal_notice')}</h4>
-			<div class="grid gap-4 text-xs opacity-60 sm:grid-cols-2 md:grid-cols-4">
+			<!-- Col 4: Memberships + Authority + Regulations -->
+			<div class="flex flex-col gap-6 text-sm">
 				<div>
-					<span class="uppercase tracking-wider">{t('legal_vat_label')}</span>
-					<p class="mt-1">{legal.uid}</p>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_memberships_label')}
+					</p>
+					<p class="mt-1 text-foreground">{legal.memberships}</p>
 				</div>
 				<div>
-					<span class="uppercase tracking-wider">{t('legal_company_reg_label')}</span>
-					<p class="mt-1">{legal.firmenbuch}</p>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_authority_label')}
+					</p>
+					<p class="mt-1 text-foreground">{legal.authority}</p>
 				</div>
 				<div>
-					<span class="uppercase tracking-wider">{t('legal_court_label')}</span>
-					<p class="mt-1">{legal.fbGericht}</p>
-				</div>
-				<div>
-					<span class="uppercase tracking-wider">{t('legal_memberships_label')}</span>
-					<p class="mt-1">{legal.memberships}</p>
-				</div>
-				<div>
-					<span class="uppercase tracking-wider">{t('legal_authority_label')}</span>
-					<p class="mt-1">{legal.authority}</p>
-				</div>
-				<div>
-					<span class="uppercase tracking-wider">{t('legal_regulations_label')}</span>
+					<p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+						{t('legal_regulations_label')}
+					</p>
 					<p class="mt-1">
 						<a
 							href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="underline underline-offset-2 hover:opacity-100"
-						>Gewerbeordnung</a>
+							class="text-foreground underline underline-offset-2 transition-colors hover:text-primary"
+							>Gewerbeordnung</a
+						>
 					</p>
 				</div>
 			</div>
 		</div>
 
 		<!-- Copyright -->
-		<div class="mt-8 border-t border-background/20 pt-6 text-center text-xs opacity-50">
-			&copy; {new Date().getFullYear()} {site.author}
+		<div class="mt-12 border-t border-border pt-12 text-center text-xs text-muted-foreground">
+			&copy; {new Date().getFullYear()}
+			{site.author}
 		</div>
 	</div>
 </footer>
