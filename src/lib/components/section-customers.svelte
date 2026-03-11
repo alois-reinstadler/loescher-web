@@ -17,7 +17,7 @@
 	];
 </script>
 
-<Section id="customers">
+<Section id="customers" class="border-t border-border">
 	<div class="mx-auto max-w-[1200px] px-6 py-24 md:px-12 md:py-32">
 		<p class="text-center text-sm font-medium tracking-widest text-muted-foreground uppercase">
 			{t('customers_title')}

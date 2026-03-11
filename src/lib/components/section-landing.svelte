@@ -6,14 +6,23 @@
 	const { t } = useTranslations();
 </script>
 
-<Section id="home" class="min-h-dvh border-b border-border pt-16">
-	<div class="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-[1200px] items-center gap-12 px-6 md:grid-cols-[1.2fr_1fr] md:px-12">
-		<!-- Text side -->
-		<div class="py-16 md:py-24">
-			<h1 class="text-[clamp(2.5rem,6vw,5rem)] leading-[1.1] tracking-tight">
+<Section id="home" class="relative min-h-dvh border-b border-border">
+	<!-- Full-screen background image -->
+	<img
+		src={heroImage}
+		alt=""
+		class="absolute inset-0 h-full w-full object-cover"
+	/>
+	<!-- Overlay -->
+	<div class="absolute inset-0 bg-black/60"></div>
+
+	<!-- Content -->
+	<div class="relative mx-auto flex min-h-dvh max-w-[1200px] items-center px-6 md:px-12">
+		<div class="max-w-2xl py-24">
+			<h1 class="text-[clamp(2.5rem,6vw,5rem)] leading-[1.1] tracking-tight text-white">
 				{t('hero_title')}
 			</h1>
-			<p class="mt-6 max-w-lg text-lg text-muted-foreground leading-relaxed md:text-xl">
+			<p class="mt-6 max-w-lg text-lg leading-relaxed text-white/75 md:text-xl">
 				{t('hero_description')}
 			</p>
 			<div class="mt-10">
@@ -24,15 +33,6 @@
 					{t('hero_button_text')}
 				</a>
 			</div>
-		</div>
-
-		<!-- Image side -->
-		<div class="hidden overflow-hidden rounded-2xl md:block">
-			<img
-				src={heroImage}
-				alt="Heimtextilien"
-				class="h-full max-h-[70vh] w-full object-cover"
-			/>
 		</div>
 	</div>
 </Section>

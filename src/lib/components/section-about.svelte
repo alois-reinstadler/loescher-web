@@ -17,7 +17,7 @@
 	]);
 </script>
 
-<Section id="about" class="bg-secondary">
+<Section id="about" class="border-t border-border bg-secondary">
 	<div class="mx-auto max-w-[1200px] px-6 py-24 md:px-12 md:py-32">
 		<div class="flex flex-col gap-16 md:gap-20">
 			{#each history as entry (entry.year)}

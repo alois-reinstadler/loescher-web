@@ -12,12 +12,9 @@
 		<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
 			<!-- Col 1: Logo + Description -->
 			<div>
-				<a href="/" class="block h-10">
-					<img src={logo} alt="Löscher Gardinen" class="h-full w-auto invert dark:invert-0" />
+				<a href="/" class="block">
+					<img src={logo} alt="Löscher Logo" class="h-full w-auto pr-12 invert dark:invert-0" />
 				</a>
-				<p class="mt-4 text-sm text-muted-foreground">
-					{t('footer_description')}
-				</p>
 			</div>
 
 			<!-- Col 2: Company + Address + Contact -->
