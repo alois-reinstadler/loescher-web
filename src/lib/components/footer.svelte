@@ -12,7 +12,7 @@
 		<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
 			<!-- Col 1: Logo + Description -->
 			<div>
-				<a href="/" class="block">
+				<a href="#top" class="block">
 					<img src={logo} alt="Löscher Logo" class="h-full w-auto pr-12 invert dark:invert-0" />
 				</a>
 			</div>
@@ -30,8 +30,18 @@
 						{t('legal_contact_label')}
 					</p>
 					<div class="mt-1 text-foreground">
-						<p>{legal.phone}</p>
-						<p>{legal.email}</p>
+						<p>
+							<a
+								class="underline decoration-transparent underline-offset-2 transition-colors hover:decoration-foreground"
+								href="tel:{legal.phone}">{legal.phone}</a
+							>
+						</p>
+						<p>
+							<a
+								class="underline decoration-transparent underline-offset-2 transition-colors hover:decoration-foreground"
+								href="mailto:{legal.email}">{legal.email}</a
+							>
+						</p>
 					</div>
 				</div>
 				<div>
@@ -91,7 +101,7 @@
 							href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="text-foreground underline underline-offset-2 transition-colors hover:text-primary"
+							class="underline decoration-transparent underline-offset-2 transition-colors hover:decoration-foreground"
 							>Gewerbeordnung</a
 						>
 					</p>

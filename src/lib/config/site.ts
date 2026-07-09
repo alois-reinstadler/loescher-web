@@ -22,7 +22,7 @@ export const site: SiteMetadata = {
 
 export const legal: LegalInformation = {
 	name: 'Günter Löscher GmbH',
-	uid: 'ATU12345678',
+	uid: 'ATU48300404',
 	firmenbuch: '189265g',
 	fbGericht: 'Silz',
 	addressLoc: '6414 Mieming',
